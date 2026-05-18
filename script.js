@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // The special date password
     // We'll normalize the input to make it more forgiving (lowercase, remove extra spaces)
-    const CORRECT_PASSWORD = "19/05/2021";
+    const CORRECT_PASSWORD = "20/05/2021";
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Wait for lock screen fade-out animation to complete (500ms)
             setTimeout(() => {
                 lockScreen.classList.remove('active', 'fade-out');
-                
+
                 // Show the message screen
                 messageScreen.classList.add('active');
 
