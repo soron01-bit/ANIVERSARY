@@ -18,21 +18,19 @@ document.addEventListener('DOMContentLoaded', () => {
             // Success!
             errorMessage.classList.remove('show');
 
-            // Add a small delay for smooth transition
+            // Trigger the fade-out animation on the lock screen
+            lockScreen.classList.add('fade-out');
+
+            // Wait for lock screen fade-out animation to complete (500ms)
             setTimeout(() => {
-                // Hide lock screen
-                lockScreen.classList.remove('active');
-                lockScreen.classList.add('hidden');
+                lockScreen.classList.remove('active', 'fade-out');
+                
+                // Show the message screen
+                messageScreen.classList.add('active');
 
-                // Show message screen after a short delay to allow lock screen to fade out
-                setTimeout(() => {
-                    messageScreen.classList.remove('hidden');
-                    messageScreen.classList.add('active');
-
-                    // Create floating hearts effect when unlocked
-                    createFloatingHearts();
-                }, 400); // 400ms delay
-            }, 200);
+                // Create floating hearts effect when unlocked
+                createFloatingHearts();
+            }, 500);
 
         } else {
             // Incorrect password
@@ -55,29 +53,29 @@ document.addEventListener('DOMContentLoaded', () => {
     // Helper function to create floating hearts when unlocked
     function createFloatingHearts() {
         const container = document.body;
-        const heartCount = 15;
+        const heartCount = 20; // Increased count for a richer look
 
         for (let i = 0; i < heartCount; i++) {
             setTimeout(() => {
                 const heart = document.createElement('div');
                 heart.innerHTML = '❤️';
-                heart.style.position = 'absolute';
-                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.position = 'fixed'; // Keep fixed relative to screen size even during scroll
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px'; // Slightly larger hearts
                 heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.bottom = '-20px';
-                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                heart.style.bottom = '-30px';
+                heart.style.opacity = Math.random() * 0.5 + 0.4;
                 heart.style.pointerEvents = 'none';
-                heart.style.zIndex = '0';
+                heart.style.zIndex = '9999'; // Render above other elements
 
                 // Animation settings
-                const duration = Math.random() * 3000 + 3000; // 3-6s
-                heart.style.transition = `transform ${duration}ms linear, opacity ${duration}ms ease-out`;
+                const duration = Math.random() * 3000 + 4000; // 4-7s for slower, more graceful float
+                heart.style.transition = `transform ${duration}ms cubic-bezier(0.1, 0.8, 0.3, 1), opacity ${duration}ms ease-out`;
 
                 container.appendChild(heart);
 
                 // Trigger animation
                 requestAnimationFrame(() => {
-                    heart.style.transform = `translateY(-100vh) rotate(${Math.random() * 360}deg)`;
+                    heart.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
                     heart.style.opacity = '0';
                 });
 
@@ -85,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => {
                     heart.remove();
                 }, duration);
-            }, i * 300);
+            }, i * 250);
         }
     }
 });
