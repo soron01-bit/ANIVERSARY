@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Message Unlock</title>
+    <meta name="description" content="A secret message waiting to be unlocked.">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Animation Elements -->
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Lock Screen -->
+        <div id="lock-screen" class="glass-card active">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lock-icon">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <h1>Secret Message</h1>
+            <p>Enter our special date to unlock</p>
+            <form id="unlock-form">
+                <div class="input-group">
+                    <input type="text" id="password-input" placeholder="e.g. first date" autocomplete="off">
+                </div>
+                <p id="error-message" class="error-message">Incorrect password. Please try again.</p>
+                <button type="submit" class="unlock-btn">Unlock</button>
+            </form>
+        </div>
+
+        <!-- Secret Message Screen -->
+        <div id="message-screen" class="glass-card hidden">
+            <div class="icon-container heart-icon-container">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="heart-icon">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z">
+                    </path>
+                </svg>
+            </div>
+            <h2>My Dearest, My Soul, My Doll, My gultus PRIYA ADHIKARY</h2>
+            <div class="message-content">
+                <p>Happy Anniversary! ❤️</p>
+                <p>[ আজ আমাদের ৫ বছরের পথচলা…
+                    ভাবতেই অবাক লাগে, এতটা সময় আমরা একসাথে পার করে ফেলেছি।
+
+                    তুই শুধু আমার girlfriend না… তুই আমার নিজের মানুষ, আমার আপন, আমার সবকিছু।
+                    জীবনে যখন তোর সবচেয়ে কঠিন সময় গেছে, যখন তোর বাবাকে হারিয়েছিস, তখনও আমি তোর পাশেই ছিলাম—আর সবসময়
+                    থাকবো।
+
+                    তোর জন্য আমার ভালোবাসা শুধু প্রেম না… এতে আছে মমতা, আছে দায়িত্ব, আছে একটা পরিবারের অনুভূতি।
+                    তুই আমার কাছে ঠিক “মায়ের মতো”—যাকে আমি যত্ন করি, আগলে রাখি, আর যার ভালো থাকাটা আমার নিজের ভালো থাকার
+                    থেকেও বেশি গুরুত্বপূর্ণ।
+
+                    আমি চাই তুই অনেক বড় হ—শুধু পড়াশোনায় না, একজন ভালো মানুষ হিসেবেও।
+                    তোর সব স্বপ্ন পূরণ হোক, আমি সবসময় তোর পাশে থেকে সেই পথটা সহজ করতে চাই।
+
+                    Happy 5th Anniversary ❤️
+                    আমাদের এই পথচলা যেন কখনো থেমে না যায়।
+                    ]</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
